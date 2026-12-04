@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jellykit Neobrutalism"
+  short_description: "Warm paper, pastel accents, and tactile utility UI"
+  default_prompt: "Use $jellykit-neobrutalism to apply a warm neobrutalist design to this project while preserving its workflows."

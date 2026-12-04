@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Paper Workshop — warm neobrutalist specimen</title>
+  <link rel="stylesheet" href="jellykit-neobrutalism.css">
+</head>
+<body class="jk">
+  <a class="jk-skip" href="#main">Skip to workspace</a>
+  <div class="jk-shell">
+    <aside class="jk-sidebar">
+      <strong>Paper Workshop ↗</strong>
+      <p class="jk-meta jk-muted">UI specimen · sample data</p>
+      <nav class="jk-nav" aria-label="Main navigation">
+        <a href="#workspace" aria-current="page">01 / JSON workspace</a>
+        <a href="#components">02 / Component states</a>
+        <a href="#presets">03 / Sample presets</a>
+      </nav>
+    </aside>
+    <div class="jk-main">
+      <header class="jk-toolbar jk-row jk-between">
+        <button class="jk-button" id="search-open">Search <kbd class="jk-kbd" id="shortcut">Ctrl K</kbd></button>
+        <div class="jk-row">
+          <label class="jk-meta" for="theme">Theme</label>
+          <select class="jk-input" id="theme" style="width: auto; min-height: 44px">
+            <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+          <button class="jk-button jk-mobile-only" id="browse-open">Browse</button>
+        </div>
+      </header>
+      <main id="main" class="jk-content jk-stack" tabindex="-1" style="gap: 2rem">
+        <section class="jk-stack" aria-labelledby="page-title">
+          <p class="jk-meta">A warm neobrutalist utility workspace</p>
+          <h1 id="page-title" class="jk-display">Good tools.<br>Clear thinking.</h1>
+          <p class="jk-muted" style="max-width: 64ch">An original style specimen inspired by Jellykit. Format the sample JSON, try an error, or switch themes. This page has no uploads or application backend.</p>
+        </section>
+        <section id="workspace" class="jk-stack" aria-labelledby="workspace-title">
+          <div class="jk-row jk-between">
+            <div class="jk-stack" style="gap: .25rem"><p class="jk-meta">01 / Working surface</p><h2 id="workspace-title">JSON workspace</h2></div>
+            <div class="jk-row">
+              <button class="jk-button" id="favorite" aria-pressed="false">☆ Favorite</button>
+              <button class="jk-button jk-mobile-only" id="details-open">Details</button>
+            </div>
+          </div>
+          <div class="jk-workspace">
+            <div class="jk-card jk-editor-panel jk-stack">
+              <div class="jk-row jk-between"><label for="editor"><strong>Input · sample JSON</strong></label><span class="jk-badge">Browser only</span></div>
+              <textarea class="jk-input jk-editor" id="editor" spellcheck="false" aria-describedby="editor-help error">{
+  "project": "Paper Workshop",
+  "sample": true,
+  "sensors": ["front", "left", "right"]
+}</textarea>
+              <p id="editor-help" class="jk-muted">Paste JSON here. Formatting runs locally in this specimen.</p>
+              <div class="jk-notice jk-notice--error" id="error" role="alert" hidden></div>
+              <div class="jk-row"><button class="jk-button jk-button--primary" id="format">Format JSON</button><button class="jk-button" id="empty">Clear input</button><button class="jk-button" id="sample">Load sample</button></div>
+              <p class="jk-status" id="status" role="status" aria-live="polite">Sample loaded. Ready to format.</p>
+            </div>
+            <div id="inspector-slot">
+              <aside class="jk-card jk-stack" id="inspector" aria-labelledby="inspector-title">
+                <div class="jk-card jk-tinted" style="--jk-tint: var(--jk-lavender); box-shadow: none"><p class="jk-meta">Document settings</p><h3 id="inspector-title">Make it readable.</h3></div>
+                <label for="indent">Indentation</label>
+                <select class="jk-input" id="indent"><option value="2">2 spaces</option><option value="4">4 spaces</option></select>
+                <p class="jk-muted">Settings stay with this workspace when the inspector moves into the mobile Details dialog.</p>
+                <button class="jk-button jk-button--accent" id="validate">Validate input</button>
+              </aside>
+            </div>
+          </div>
+        </section>
+        <section id="components" class="jk-stack" aria-labelledby="components-title">
+          <div><p class="jk-meta">02 / Components & feedback</p><h2 id="components-title">Different signals, one language.</h2></div>
+          <div class="jk-swatch-grid">
+            <article class="jk-card jk-tinted jk-stack" style="--jk-tint: var(--jk-mint)"><h3>Category color</h3><p>Mint identifies a family of tools. It does not replace success or error feedback.</p></article>
+            <article class="jk-card jk-tinted jk-stack" style="--jk-tint: var(--jk-pink)"><h3>Selected control</h3><button class="jk-button" id="selection" aria-pressed="true">Preview selected</button></article>
+            <article class="jk-card jk-stack"><h3>Unavailable action</h3><button class="jk-button" disabled>Export unavailable</button><p class="jk-muted">No export feature is connected in this specimen.</p></article>
+          </div>
+          <div class="jk-notice jk-notice--warning"><strong>Specimen data.</strong> These examples demonstrate UI behavior; they are not experimental results.</div>
+          <div class="jk-dropzone jk-stack" id="dropzone">
+            <label for="file"><strong>Open a small JSON file, or drop it here</strong></label>
+            <input id="file" type="file" accept=".json,application/json">
+            <p class="jk-muted">Reads text locally into the editor. Limit: 1 MB. Pasting into the editor is also supported.</p>
+          </div>
+        </section>
+        <section id="presets" class="jk-card jk-stack" aria-labelledby="presets-title">
+          <div><p class="jk-meta">03 / Destructive-action example</p><h2 id="presets-title">Sample presets</h2></div>
+          <div id="preset" class="jk-row jk-between"><p><strong>Example camera rig</strong><br><span class="jk-muted">An in-memory sample preset; no disk files.</span></p><button class="jk-button jk-button--danger" id="delete-open">Delete preset</button></div>
+          <p id="preset-empty" class="jk-muted" hidden>No presets. Reload this specimen to restore its example.</p>
+        </section>
+        <footer class="jk-muted">Original specimen · no Jellykit branding or site assets · keyboard and reduced-motion support</footer>
+      </main>
+    </div>
+  </div>
+  <dialog class="jk-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="jk-stack"><div class="jk-row jk-between"><h2 id="search-title">Find a section</h2><button class="jk-button" data-close>Close</button></div><label for="query">Search this specimen</label><input class="jk-input" id="query" type="search" placeholder="Workspace, components, presets…" autocomplete="off"><p class="jk-muted">Use ↑ ↓ to move, Enter to open, or Tab to browse links.</p><div class="jk-command-results" id="results"><a class="jk-button" href="#workspace">JSON workspace</a><a class="jk-button" href="#components">Component states</a><a class="jk-button" href="#presets">Sample presets</a></div><p id="no-results" hidden>No matching sections. Try “JSON” or “components”.</p></div>
+  </dialog>
+  <dialog class="jk-dialog" id="details-dialog" aria-labelledby="details-title"><div class="jk-stack"><div class="jk-row jk-between"><h2 id="details-title">Details</h2><button class="jk-button" data-close>Close</button></div><div id="details-slot"></div></div></dialog>
+  <dialog class="jk-dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-help"><div class="jk-stack"><h2 id="delete-title">Delete this sample preset?</h2><p id="delete-help">“Example camera rig” will be removed from this specimen's memory. No files or project data are affected.</p><div class="jk-row"><button class="jk-button" data-close autofocus>Cancel</button><button class="jk-button jk-button--danger" id="delete-confirm">Delete preset</button></div></div></dialog>
+  <div class="jk-toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    // Standalone demonstration only. Integrate with a project's real state and actions.
+    const $ = (id) => document.getElementById(id);
+    const editor = $('editor');
+    const sample = editor.value;
+    let toastTimer;
+    function notify(message) {
+      clearTimeout(toastTimer);
+      $('toast').textContent = message;
+      toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 4000);
+    }
+    function updateInput() {
+      $('error').hidden = true;
+      $('error').textContent = '';
+      editor.removeAttribute('aria-invalid');
+      delete $('status').dataset.state;
+      $('format').disabled = !editor.value.trim();
+      $('validate').disabled = !editor.value.trim();
+      $('status').textContent = editor.value.trim() ? 'Input changed. Ready to validate.' : 'No input. Paste JSON or load the sample.';
+    }
+    function parseInput(format) {
+      try {
+        const parsed = JSON.parse(editor.value);
+        if (format) editor.value = JSON.stringify(parsed, null, Number($('indent').value));
+        $('error').hidden = true;
+        editor.removeAttribute('aria-invalid');
+        $('status').textContent = format ? 'Valid JSON. Formatting complete.' : 'Valid JSON. No changes made.';
+        $('status').dataset.state = 'success';
+        if (format) notify('✓ JSON formatted locally');
+      } catch (error) {
+        $('error').hidden = false;
+        // Native parser details vary by browser; do not invent a line/column.
+        $('error').textContent = `Invalid JSON: ${error.message} Check quoted keys, commas, and brackets, then try again.`;
+        editor.setAttribute('aria-invalid', 'true');
+        $('status').textContent = 'Validation failed. See the error above.';
+        $('status').dataset.state = 'error';
+      }
+    }
+    editor.addEventListener('input', updateInput);
+    $('format').addEventListener('click', () => parseInput(true));
+    $('validate').addEventListener('click', () => parseInput(false));
+    $('empty').addEventListener('click', () => { editor.value = ''; updateInput(); editor.focus(); });
+    $('sample').addEventListener('click', () => { editor.value = sample; updateInput(); notify('Sample JSON loaded'); });
+    $('theme').addEventListener('change', (event) => {
+      if (event.target.value === 'system') document.body.removeAttribute('data-jk-theme');
+      else document.body.dataset.jkTheme = event.target.value;
+    });
+    $('favorite').addEventListener('click', (event) => {
+      const active = event.currentTarget.getAttribute('aria-pressed') !== 'true';
+      event.currentTarget.setAttribute('aria-pressed', String(active));
+      event.currentTarget.textContent = active ? '★ Favorited' : '☆ Favorite';
+      notify(active ? 'Workspace added to specimen favorites' : 'Workspace removed from specimen favorites');
+    });
+    $('selection').addEventListener('click', (event) => {
+      const selected = event.currentTarget.getAttribute('aria-pressed') !== 'true';
+      event.currentTarget.setAttribute('aria-pressed', String(selected));
+      event.currentTarget.textContent = selected ? 'Preview selected' : 'Preview unselected';
+    });
+    function openDialog(id) { $(id).showModal(); }
+    document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('keydown', (event) => {
+      // Search inputs can consume the first Escape; dialog dismissal stays consistent.
+      if (event.key === 'Escape') { event.preventDefault(); dialog.close(); }
+    }));
+    document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
+    $('search-open').addEventListener('click', () => { openDialog('search-dialog'); $('query').focus(); });
+    $('browse-open').addEventListener('click', () => { openDialog('search-dialog'); $('query').focus(); });
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) $('shortcut').textContent = '⌘ K';
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if ($('search-dialog').open) $('search-dialog').close();
+        else if (!document.querySelector('dialog[open]')) { openDialog('search-dialog'); $('query').focus(); }
+      }
+    });
+    const results = [...$('results').querySelectorAll('a')];
+    $('query').addEventListener('input', () => {
+      const query = $('query').value.toLowerCase();
+      results.forEach((link) => { link.hidden = !link.textContent.toLowerCase().includes(query); });
+      $('no-results').hidden = results.some((link) => !link.hidden);
+    });
+    $('search-dialog').addEventListener('keydown', (event) => {
+      const visible = results.filter((link) => !link.hidden);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!visible.length) return;
+        const index = visible.indexOf(document.activeElement);
+        const next = index < 0 ? (event.key === 'ArrowDown' ? 0 : visible.length - 1) : (index + (event.key === 'ArrowDown' ? 1 : -1) + visible.length) % visible.length;
+        visible[next].focus();
+      } else if (event.key === 'Enter' && document.activeElement === $('query') && visible.length) {
+        event.preventDefault(); visible[0].click();
+      }
+    });
+    results.forEach((link) => link.addEventListener('click', () => {
+      $('search-dialog').close();
+      const section = document.querySelector(link.getAttribute('href'));
+      section.tabIndex = -1;
+      section.focus();
+    }));
+    const mobile = matchMedia('(max-width: 47.999rem)');
+    function moveInspector() {
+      if (!mobile.matches && $('details-dialog').open) $('details-dialog').close();
+      (mobile.matches ? $('details-slot') : $('inspector-slot')).append($('inspector'));
+      $('inspector-slot').hidden = mobile.matches;
+    }
+    mobile.addEventListener('change', moveInspector);
+    moveInspector();
+    $('details-open').addEventListener('click', () => openDialog('details-dialog'));
+    $('delete-open').addEventListener('click', () => openDialog('delete-dialog'));
+    $('delete-confirm').addEventListener('click', () => {
+      $('delete-dialog').close(); $('preset').hidden = true; $('preset-empty').hidden = false;
+      $('presets-title').tabIndex = -1; $('presets-title').focus(); notify('Sample preset deleted');
+    });
+    async function readFile(file) {
+      if (!file) return;
+      if (file.size > 1000000) { notify('File too large. Choose a JSON file under 1 MB.'); return; }
+      try { editor.value = await file.text(); updateInput(); parseInput(false); }
+      catch { notify('Unable to read this file. Try pasting its text into the editor.'); }
+    }
+    $('file').addEventListener('change', (event) => { readFile(event.target.files[0]); event.target.value = ''; });
+    let dragDepth = 0;
+    $('dropzone').addEventListener('dragenter', (event) => { event.preventDefault(); dragDepth++; $('dropzone').dataset.over = 'true'; });
+    $('dropzone').addEventListener('dragover', (event) => { event.preventDefault(); });
+    $('dropzone').addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; delete $('dropzone').dataset.over; } });
+    $('dropzone').addEventListener('drop', (event) => { event.preventDefault(); dragDepth = 0; delete $('dropzone').dataset.over; readFile(event.dataTransfer.files[0]); });
+  </script>
+</body>
+</html>
