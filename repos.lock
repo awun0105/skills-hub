@@ -10,5 +10,5 @@ repos/gstack https://github.com/garrytan/gstack.git 6b327148e37134e2628d2d20cd98
 repos/OpenSpec https://github.com/Fission-AI/OpenSpec.git 9111a7654d7800391459431fff4eaf66e33a3d2e
 repos/scientific-agent-skills https://github.com/K-Dense-AI/scientific-agent-skills.git 92ace75ac21efe19a620434e0ca4e356081fe807
 repos/superpowers https://github.com/obra/superpowers.git 8ca22dba9a94f28898bbce59f2537ff4d87c747d
-skills/deck-kit https://github.com/awun0105/deck-kit.git 6ea1250aeb6cdc64cfeb26cdac89c222031fa861
+skills/deck-kit https://github.com/awun0105/deck-kit.git 9325a8ae7bd3ed91b7bb43122365341bc6cf45df
 skills/frontend-slides https://github.com/awun0105/frontend-slides.git 9906a34d640d2111f724544cbc50f7f130569ae1
